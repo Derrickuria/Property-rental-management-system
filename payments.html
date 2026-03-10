@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payments - Cali Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-layout">
+        <aside class="sidebar">
+        <h2>Cali Admin</h2>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('admin_bookings') }}">📋 Bookings</a>
+            <a href="{{ url_for('admin_properties') }}">🏠 Properties</a>
+            <a href="{{ url_for('admin_houses') }}">🏘️ Houses</a>
+            <a href="{{ url_for('admin_tenants') }}">👤 Tenants</a>
+            <a href="{{ url_for('admin_payments') }}">💳 Payments</a>
+            <a href="{{ url_for('admin_maintenance') }}">🔧 Maintenance</a>
+            <a href="{{ url_for('admin_reports') }}">📈 Reports</a>
+            <a href="{{ url_for('logout') }}" style="margin-top:40px; color:#ffaaaa;">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        <h1 style="margin-bottom:10px;">Payments</h1>
+        <p style="color:#777; margin-bottom:30px;">Total Collected: <strong style="color:#1b4332;">KES {{ total }}</strong></p>
+
+        {% if payments %}
+        <div class="table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tenant (House)</th>
+                        <th>Month</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in payments %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ p.tenant.house_number }}</td>
+                        <td>{{ p.month }}</td>
+                        <td>KES {{ p.amount }}</td>
+                        <td>
+                            <span style="
+                                padding: 4px 12px;
+                                border-radius: 20px;
+                                font-size: 0.8rem;
+                                background: {% if p.status == 'Paid' %}#d4edda{% else %}#fff3cd{% endif %};
+                                color: {% if p.status == 'Paid' %}#155724{% else %}#856404{% endif %};">
+                                {{ p.status }}
+                            </span>
+                        </td>
+                        <td>{{ p.date_paid.strftime('%d %b %Y') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p style="color:#777;">No payments recorded yet.</p>
+        {% endif %}
+    </main>
+</div>
+
+</body>
+</html>

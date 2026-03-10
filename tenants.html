@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tenants - Cali Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-layout">
+    <aside class="sidebar">
+        <h2>Cali Admin</h2>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('admin_properties') }}">🏠 Properties</a>
+            <a href="{{ url_for('admin_houses') }}">🏘️ Houses</a>
+            <a href="{{ url_for('admin_tenants') }}">👤 Tenants</a>
+            <a href="{{ url_for('admin_payments') }}">💳 Payments</a>
+            <a href="{{ url_for('admin_maintenance') }}">🔧 Maintenance</a>
+            <a href="{{ url_for('logout') }}" style="margin-top:40px; color:#ffaaaa;">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h1 style="margin-bottom:30px;">Tenants</h1>
+
+        {% if tenants %}
+        <div class="table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>House Number</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in tenants %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ t.house_number }}</td>
+                        <td>
+                            <a href="{{ url_for('delete_tenant', id=t.id) }}"
+                               onclick="return confirm('Remove this tenant? Their house will be marked Available.')"
+                               style="color:#dc3545; font-size:0.85rem;">
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p style="color:#777;">No tenants registered yet.</p>
+        {% endif %}
+    </main>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tenants - Cali Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-layout">
+        <aside class="sidebar">
+        <h2>Cali Admin</h2>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('admin_bookings') }}">📋 Bookings</a>
+            <a href="{{ url_for('admin_properties') }}">🏠 Properties</a>
+            <a href="{{ url_for('admin_houses') }}">🏘️ Houses</a>
+            <a href="{{ url_for('admin_tenants') }}">👤 Tenants</a>
+            <a href="{{ url_for('admin_payments') }}">💳 Payments</a>
+            <a href="{{ url_for('admin_maintenance') }}">🔧 Maintenance</a>
+            <a href="{{ url_for('admin_reports') }}">📈 Reports</a>
+            <a href="{{ url_for('logout') }}" style="margin-top:40px; color:#ffaaaa;">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h1 style="margin-bottom:30px;">Tenants</h1>
+
+        {% if tenants %}
+        <div class="table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>House Number</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in tenants %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ t.house_number }}</td>
+                        <td>
+                            <a href="{{ url_for('delete_tenant', id=t.id) }}"
+                               onclick="return confirm('Remove this tenant? Their house will be marked Available.')"
+                               style="color:#dc3545; font-size:0.85rem;">
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p style="color:#777;">No tenants registered yet.</p>
+        {% endif %}
+    </main>
+</div>
+
+</body>
+</html>

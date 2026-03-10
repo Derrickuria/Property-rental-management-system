@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Revenue Report - Cali Apartments{% endblock %}
+
+{% block content %}
+<div style="padding: 40px 60px;">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+        <div>
+            <h2>Revenue Report</h2>
+            <p style="color:#888; font-size:0.85rem;">Generated: {{ generated }}</p>
+        </div>
+        {% if not pdf %}
+        <div style="display:flex; gap:12px;">
+            <a href="{{ url_for('report_revenue_pdf') }}" class="btn">Download PDF</a>
+            <a href="{{ url_for('admin_reports') }}" class="btn btn-outline">← Back</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Total -->
+    <div class="card" style="padding:24px; margin-bottom:30px; background:#d4edda; display:inline-block; min-width:260px;">
+        <div style="font-size:0.9rem; color:#155724;">Total Revenue Collected</div>
+        <div style="font-size:2.2rem; font-weight:700; color:#155724;">KES {{ total }}</div>
+    </div>
+
+    <!-- By Month -->
+    <h3 style="margin-bottom:16px;">Revenue by Month</h3>
+    <div class="table" style="margin-bottom:40px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Total Collected (KES)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for month, amount in by_month.items() %}
+                <tr>
+                    <td>{{ month }}</td>
+                    <td><strong>{{ amount }}</strong></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="2" style="text-align:center; color:#777;">No payments recorded.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- All Payments -->
+    <h3 style="margin-bottom:16px;">All Payment Records</h3>
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>House No.</th>
+                    <th>Tenant Email</th>
+                    <th>Month</th>
+                    <th>Amount (KES)</th>
+                    <th>Status</th>
+                    <th>Date Paid</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td>{{ tenants[p.tenant_id].house_number if p.tenant_id in tenants else '—' }}</td>
+                    <td>{{ tenants[p.tenant_id].email if p.tenant_id in tenants else '—' }}</td>
+                    <td>{{ p.month }}</td>
+                    <td>{{ p.amount }}</td>
+                    <td>
+                        <span style="padding:4px 10px; border-radius:20px; font-size:0.8rem;
+                            background:#d4edda; color:#155724;">{{ p.status }}</span>
+                    </td>
+                    <td>{{ p.date_paid.strftime('%d %b %Y') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" style="text-align:center; color:#777;">No payments recorded.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

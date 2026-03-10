@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Tenant Report - Cali Apartments{% endblock %}
+
+{% block content %}
+<div style="padding: 40px 60px;">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+        <div>
+            <h2>Tenant Report</h2>
+            <p style="color:#888; font-size:0.85rem;">Generated: {{ generated }}</p>
+        </div>
+        {% if not pdf %}
+        <div style="display:flex; gap:12px;">
+            <a href="{{ url_for('report_tenants_pdf') }}" class="btn">Download PDF</a>
+            <a href="{{ url_for('admin_reports') }}" class="btn btn-outline">← Back</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Summary -->
+    <div class="card" style="padding:24px; margin-bottom:30px; display:inline-block; min-width:200px;">
+        <div style="font-size:0.9rem; color:#777;">Total Tenants</div>
+        <div style="font-size:2.2rem; font-weight:700;">{{ tenant_data|length }}</div>
+    </div>
+
+    <!-- Table -->
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>House No.</th>
+                    <th>Email</th>
+                    <th>Rent/Month (KES)</th>
+                    <th>Total Paid (KES)</th>
+                    <th>Property Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in tenant_data %}
+                <tr>
+                    <td><strong>{{ row.tenant.house_number }}</strong></td>
+                    <td>{{ row.tenant.email or '—' }}</td>
+                    <td>{{ row.property.rent if row.property else '—' }}</td>
+                    <td><strong>{{ row.total_paid }}</strong></td>
+                    <td>
+                        {% if row.property %}
+                        <span style="padding:4px 10px; border-radius:20px; font-size:0.8rem;
+                            background:#fff3cd; color:#856404;">
+                            {{ row.property.status }}
+                        </span>
+                        {% else %}—{% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" style="text-align:center; color:#777;">No tenants found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

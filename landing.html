@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Welcome to Cali Apartments</h1>
+        <p>
+            Comfortable, secure and well-managed homes designed for
+            modern living. Find a space you’ll love to call home.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/houses" class="btn-primary">View Available Houses</a>
+            <a href="/tenant/login" class="btn-secondary">Tenant Login</a>
+
+            <div class="admin-access">
+                <a href="{{ url_for('admin_register') }}" class="btn-admin">
+                    Admin Register/Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+         <img
+             src="{{ url_for('static', filename='images/apartment.jpg') }}"
+             alt="Cali Apartments"
+          >   
+    </div>
+</section>
+{% endblock %}

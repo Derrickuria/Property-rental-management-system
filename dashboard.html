@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Cali Apartments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-layout">
+        <aside class="sidebar">
+        <h2>Cali Admin</h2>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('admin_bookings') }}">📋 Bookings</a>
+            <a href="{{ url_for('admin_properties') }}">🏠 Properties</a>
+            <a href="{{ url_for('admin_houses') }}">🏘️ Houses</a>
+            <a href="{{ url_for('admin_tenants') }}">👤 Tenants</a>
+            <a href="{{ url_for('admin_payments') }}">💳 Payments</a>
+            <a href="{{ url_for('admin_maintenance') }}">🔧 Maintenance</a>
+            <a href="{{ url_for('admin_reports') }}">📈 Reports</a>
+            <a href="{{ url_for('logout') }}" style="margin-top:40px; color:#ffaaaa;">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h1 style="margin-bottom:10px;">Dashboard</h1>
+        <p style="color:#777; margin-bottom:40px;">Welcome back, {{ current_user.username }}</p>
+
+        <div class="stats">
+            <div class="stat-box">
+                <p style="color:#777; font-size:0.8rem; margin-bottom:6px;">TOTAL PROPERTIES</p>
+                <h3>{{ total }}</h3>
+            </div>
+            <div class="stat-box">
+                <p style="color:#777; font-size:0.8rem; margin-bottom:6px;">AVAILABLE</p>
+                <h3 style="color:#28a745;">{{ available }}</h3>
+            </div>
+            <div class="stat-box">
+                <p style="color:#777; font-size:0.8rem; margin-bottom:6px;">OCCUPIED</p>
+                <h3 style="color:#1b4332;">{{ occupied }}</h3>
+            </div>
+            <div class="stat-box">
+                <p style="color:#777; font-size:0.8rem; margin-bottom:6px;">TOTAL TENANTS</p>
+                <h3>{{ total_tenants }}</h3>
+            </div>
+            <div class="stat-box">
+                <p style="color:#777; font-size:0.8rem; margin-bottom:6px;">PENDING BOOKINGS</p>
+                <h3 style="color:#e67e22;">{{ pending_bookings }}</h3>
+            </div>
+            <div class="stat-box">
+                <p style="color:#777; font-size:0.8rem; margin-bottom:6px;">OPEN MAINTENANCE</p>
+                <h3 style="color:#e74c3c;">{{ open_requests }}</h3>
+            </div>
+            <div class="stat-box">
+                <p style="color:#777; font-size:0.8rem; margin-bottom:6px;">TOTAL REVENUE</p>
+                <h3 style="color:#1b4332;">KES {{ total_payments }}</h3>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

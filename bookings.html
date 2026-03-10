@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookings - Cali Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-layout">
+        <aside class="sidebar">
+        <h2>Cali Admin</h2>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('admin_bookings') }}">📋 Bookings</a>
+            <a href="{{ url_for('admin_properties') }}">🏠 Properties</a>
+            <a href="{{ url_for('admin_houses') }}">🏘️ Houses</a>
+            <a href="{{ url_for('admin_tenants') }}">👤 Tenants</a>
+            <a href="{{ url_for('admin_payments') }}">💳 Payments</a>
+            <a href="{{ url_for('admin_maintenance') }}">🔧 Maintenance</a>
+            <a href="{{ url_for('admin_reports') }}">📈 Reports</a>
+            <a href="{{ url_for('logout') }}" style="margin-top:40px; color:#ffaaaa;">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h1 style="margin-bottom:30px;">Booking Requests</h1>
+
+        {% if bookings %}
+        <div class="table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Full Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>ID / Passport</th>
+                        <th>House</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><strong>{{ b.full_name }}</strong></td>
+                        <td>{{ b.phone }}</td>
+                        <td style="font-size:0.85rem;">{{ b.email }}</td>
+                        <td>{{ b.id_number }}</td>
+                        <td><strong>{{ b.house_number }}</strong></td>
+                        <td>{{ b.date_submitted.strftime('%d %b %Y') }}</td>
+                        <td>
+                            <span style="
+                                padding: 4px 12px;
+                                border-radius: 20px;
+                                font-size: 0.8rem;
+                                background:
+                                    {% if b.status == 'Approved' %}#d4edda
+                                    {% elif b.status == 'Rejected' %}#f8d7da
+                                    {% else %}#fff3cd{% endif %};
+                                color:
+                                    {% if b.status == 'Approved' %}#155724
+                                    {% elif b.status == 'Rejected' %}#721c24
+                                    {% else %}#856404{% endif %};">
+                                {{ b.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if b.status == 'Pending' %}
+                                <a href="{{ url_for('approve_booking', id=b.id) }}"
+                                   style="color:#28a745; font-size:0.85rem; margin-right:10px;"
+                                   onclick="return confirm('Approve this booking? An email will be sent to the tenant.')">
+                                    Approve
+                                </a>
+                                <a href="{{ url_for('reject_booking', id=b.id) }}"
+                                   style="color:#dc3545; font-size:0.85rem;"
+                                   onclick="return confirm('Reject this booking?')">
+                                    Reject
+                                </a>
+                            {% else %}
+                                <span style="color:#aaa; font-size:0.85rem;">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p style="color:#777;">No booking requests yet.</p>
+        {% endif %}
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Maintenance - Cali Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-layout">
+        <aside class="sidebar">
+        <h2>Cali Admin</h2>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('admin_bookings') }}">📋 Bookings</a>
+            <a href="{{ url_for('admin_properties') }}">🏠 Properties</a>
+            <a href="{{ url_for('admin_houses') }}">🏘️ Houses</a>
+            <a href="{{ url_for('admin_tenants') }}">👤 Tenants</a>
+            <a href="{{ url_for('admin_payments') }}">💳 Payments</a>
+            <a href="{{ url_for('admin_maintenance') }}">🔧 Maintenance</a>
+            <a href="{{ url_for('admin_reports') }}">📈 Reports</a>
+            <a href="{{ url_for('logout') }}" style="margin-top:40px; color:#ffaaaa;">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h1 style="margin-bottom:30px;">Maintenance Requests</h1>
+
+        {% if requests %}
+        <div class="table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tenant (House)</th>
+                        <th>Issue</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in requests %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ r.tenant.house_number }}</td>
+                        <td><strong>{{ r.issue }}</strong></td>
+                        <td style="max-width:200px; font-size:0.85rem; color:#555;">{{ r.description }}</td>
+                        <td>
+                            <span style="
+                                padding: 4px 12px;
+                                border-radius: 20px;
+                                font-size: 0.8rem;
+                                background: {% if r.status == 'Resolved' %}#d4edda{% elif r.status == 'In Progress' %}#cce5ff{% else %}#fff3cd{% endif %};
+                                color: {% if r.status == 'Resolved' %}#155724{% elif r.status == 'In Progress' %}#004085{% else %}#856404{% endif %};">
+                                {{ r.status }}
+                            </span>
+                        </td>
+                        <td>{{ r.date_submitted.strftime('%d %b %Y') }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('update_maintenance', id=r.id) }}" style="display:flex; gap:6px;">
+                                <select name="status" style="padding:6px 10px; border-radius:8px; border:1px solid #ddd; font-size:0.85rem;">
+                                    <option {% if r.status == 'Open' %}selected{% endif %}>Open</option>
+                                    <option {% if r.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                    <option {% if r.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                </select>
+                                <button type="submit" style="padding:6px 14px; border:none; background:#1b4332; color:white; border-radius:8px; cursor:pointer; font-size:0.85rem;">
+                                    Save
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p style="color:#777;">No maintenance requests yet.</p>
+        {% endif %}
+    </main>
+</div>
+
+</body>
+</html>

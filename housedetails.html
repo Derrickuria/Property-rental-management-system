@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}House {{ property.house_number }} - Cali Apartments{% endblock %}
+
+{% block content %}
+<div style="max-width:900px; margin:auto; padding: 50px 30px;">
+
+    <a href="{{ url_for('houses') }}"
+       style="color:#1b4332; font-size:0.9rem; display:inline-block; margin-bottom:30px;">
+        ← Back to all houses
+    </a>
+
+    <!-- Image -->
+    {% if property.image_filename %}
+        <img src="{{ url_for('static', filename='images/houses/' + property.image_filename) }}"
+             alt="House {{ property.house_number }}"
+             style="width:100%; height:420px; object-fit:cover; border-radius:22px; margin-bottom:35px;
+                    box-shadow: 0 20px 50px rgba(0,0,0,0.12);">
+    {% else %}
+        <div style="width:100%; height:300px; background:#e5e7eb; border-radius:22px; margin-bottom:35px;
+                    display:flex; align-items:center; justify-content:center; color:#aaa;">
+            No Image Available
+        </div>
+    {% endif %}
+
+    <!-- Details -->
+    <div style="display:grid; grid-template-columns: 1fr auto; gap:30px; align-items:start;">
+        <div>
+            <h1 style="margin-bottom:10px;">House {{ property.house_number }}</h1>
+            <p style="color:#555; font-size:1.05rem; line-height:1.7; margin-bottom:25px;">
+                {{ property.description }}
+            </p>
+
+            <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:30px;">
+                <div style="background:#f6f8f7; padding:18px 28px; border-radius:14px; text-align:center;">
+                    <p style="color:#777; font-size:0.8rem; margin-bottom:4px;">MONTHLY RENT</p>
+                    <strong style="color:#1b4332; font-size:1.3rem;">KES {{ property.rent }}</strong>
+                </div>
+                <div style="background:#f6f8f7; padding:18px 28px; border-radius:14px; text-align:center;">
+                    <p style="color:#777; font-size:0.8rem; margin-bottom:4px;">STATUS</p>
+                    <strong style="color:
+                        {% if property.status == 'Available' %}#28a745{% else %}#dc3545{% endif %};">
+                        {{ property.status }}
+                    </strong>
+                </div>
+            </div>
+
+            {% if property.status == 'Available' %}
+                <a href="{{ url_for('book_house', house_number=property.house_number) }}"
+                   class="btn-primary"
+                   style="display:inline-block; padding:15px 40px; border-radius:30px; font-size:1rem;">
+                    Book This House
+                </a>
+            {% else %}
+                <p style="color:#dc3545; font-weight:600;">This house is currently occupied.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

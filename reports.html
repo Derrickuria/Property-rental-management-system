@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Reports - Cali Apartments{% endblock %}
+
+{% block content %}
+<div class="page-header" style="padding: 40px 60px 0;">
+    <h2>Reports</h2>
+    <p style="color:#555;">Generate and download reports for Cali Apartments.</p>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:30px; padding: 40px 60px;">
+
+    <!-- Occupancy -->
+    <div class="card" style="padding:30px;">
+        <div style="font-size:2.5rem; margin-bottom:16px;">🏘️</div>
+        <h3 style="margin-bottom:8px;">Occupancy Report</h3>
+        <p style="color:#777; font-size:0.9rem; margin-bottom:24px;">Overview of all properties — occupied vs available, and which tenant is in each house.</p>
+        <div style="display:flex; gap:12px;">
+            <a href="{{ url_for('report_occupancy') }}" class="btn">View Report</a>
+            <a href="{{ url_for('report_occupancy_pdf') }}" class="btn btn-outline">Download PDF</a>
+        </div>
+    </div>
+
+    <!-- Revenue -->
+    <div class="card" style="padding:30px;">
+        <div style="font-size:2.5rem; margin-bottom:16px;">💰</div>
+        <h3 style="margin-bottom:8px;">Revenue Report</h3>
+        <p style="color:#777; font-size:0.9rem; margin-bottom:24px;">Total rent collected, breakdown by month, and individual tenant payment history.</p>
+        <div style="display:flex; gap:12px;">
+            <a href="{{ url_for('report_revenue') }}" class="btn">View Report</a>
+            <a href="{{ url_for('report_revenue_pdf') }}" class="btn btn-outline">Download PDF</a>
+        </div>
+    </div>
+
+    <!-- Maintenance -->
+    <div class="card" style="padding:30px;">
+        <div style="font-size:2.5rem; margin-bottom:16px;">🔧</div>
+        <h3 style="margin-bottom:8px;">Maintenance Report</h3>
+        <p style="color:#777; font-size:0.9rem; margin-bottom:24px;">All maintenance requests with their status — open, in progress, and resolved.</p>
+        <div style="display:flex; gap:12px;">
+            <a href="{{ url_for('report_maintenance') }}" class="btn">View Report</a>
+            <a href="{{ url_for('report_maintenance_pdf') }}" class="btn btn-outline">Download PDF</a>
+        </div>
+    </div>
+
+    <!-- Tenants -->
+    <div class="card" style="padding:30px;">
+        <div style="font-size:2.5rem; margin-bottom:16px;">👥</div>
+        <h3 style="margin-bottom:8px;">Tenant Report</h3>
+        <p style="color:#777; font-size:0.9rem; margin-bottom:24px;">Full list of all tenants, their assigned house, rent amount, and total payments made.</p>
+        <div style="display:flex; gap:12px;">
+            <a href="{{ url_for('report_tenants') }}" class="btn">View Report</a>
+            <a href="{{ url_for('report_tenants_pdf') }}" class="btn btn-outline">Download PDF</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Book House {{ property.house_number }} - Cali Apartments{% endblock %}
+
+{% block content %}
+<div style="max-width:520px; margin:auto; padding: 60px 30px;">
+
+    <a href="{{ url_for('house_detail', house_number=property.house_number) }}"
+       style="color:#1b4332; font-size:0.9rem; display:inline-block; margin-bottom:30px;">
+        ← Back to house details
+    </a>
+
+    <div class="form-box" style="margin:0;">
+        <h2 style="margin-bottom:6px;">Book House {{ property.house_number }}</h2>
+        <p style="color:#777; font-size:0.9rem; margin-bottom:28px;">
+            KES {{ property.rent }}/month — Fill in your details to submit a booking request.
+        </p>
+
+        <form method="POST">
+            <input type="text" name="full_name" placeholder="Full Name" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <input type="text" name="id_number" placeholder="National ID / Passport Number" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <button type="submit">Submit Booking Request</button>
+        </form>
+
+        <p style="margin-top:20px; font-size:0.85rem; color:#999; text-align:center;">
+            You'll receive an email with your login details once your booking is approved.
+        </p>
+    </div>
+</div>
+{% endblock %}
